@@ -42,6 +42,24 @@ order = [ "default", "Bottom" ]
 [brightness]
 enable_ddcutil = true
 
+[[control_center.shortcuts]]
+type = "wifi"
+
+[[control_center.shortcuts]]
+type = "bluetooth"
+
+[[control_center.shortcuts]]
+type = "nightlight"
+
+[[control_center.shortcuts]]
+type = "notification"
+
+[[control_center.shortcuts]]
+type = "power_profile"
+
+[[control_center.shortcuts]]
+type = "wallpaper"
+
 [desktop_widgets]
 schema_version = 2
 widget_order = []
@@ -196,16 +214,16 @@ wallpaper_scheme = "m3-content"
 directory = "/home/zeon/Pictures/Wallpaper"
 
     [wallpaper.default]
-    path = "/home/zeon/Pictures/Wallpaper/autumfixed.png"
+    path = "/home/zeon/Pictures/Wallpaper/xxv0lhzssugh1.jpeg"
 
     [wallpaper.last]
-    path = "/home/zeon/Pictures/Wallpaper/autumfixed.png"
+    path = "/home/zeon/Pictures/Wallpaper/xxv0lhzssugh1.jpeg"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/zeon/Pictures/Wallpaper/autumfixed.png"
+    path = "/home/zeon/Pictures/Wallpaper/xxv0lhzssugh1.jpeg"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/zeon/Pictures/Wallpaper/autumfixed.png"
+    path = "/home/zeon/Pictures/Wallpaper/xxv0lhzssugh1.jpeg"
 
 [widget.Media]
 capsule = true
