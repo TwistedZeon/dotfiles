@@ -13,7 +13,6 @@
         winNativeTitleBar = false;
         useQuickCss = true;
         themeLinks = [
-          "https://raw.codeberg.page/AllPurposeMat/Disblock-Origin/DisblockOrigin.theme.css"
         ];
         enabledThemes = [
           "discord-system24.css"
