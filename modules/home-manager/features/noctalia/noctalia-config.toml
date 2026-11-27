@@ -157,6 +157,9 @@ time_format = "%-I:%M %p"
     [shell.animation]
     enabled = false
 
+    [shell.greeter_sync]
+    auto_sync = true
+
     [shell.panel]
     control_center_placement = "floating"
     open_near_click_control_center = true
@@ -214,16 +217,16 @@ wallpaper_scheme = "m3-content"
 directory = "/home/zeon/Pictures/Wallpaper"
 
     [wallpaper.default]
-    path = "/home/zeon/Pictures/Wallpaper/xxv0lhzssugh1.jpeg"
+    path = "/home/zeon/Pictures/Wallpaper/ahkanasantawp.png"
 
     [wallpaper.last]
-    path = "/home/zeon/Pictures/Wallpaper/xxv0lhzssugh1.jpeg"
+    path = "/home/zeon/Pictures/Wallpaper/ahkanasantawp.png"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/zeon/Pictures/Wallpaper/xxv0lhzssugh1.jpeg"
+    path = "/home/zeon/Pictures/Wallpaper/ahkanasantawp.png"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/zeon/Pictures/Wallpaper/xxv0lhzssugh1.jpeg"
+    path = "/home/zeon/Pictures/Wallpaper/ahkanasantawp.png"
 
 [widget.Media]
 capsule = true
