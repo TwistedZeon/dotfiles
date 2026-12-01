@@ -11,7 +11,7 @@
       userSettings = {
         theme = {
           mode = "dark";
-          dark = "Gruvbox Dark";
+          dark = "Noctalia Dark";
           light = "One Light";
         };
         hour_format = "hour12";

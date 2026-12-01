@@ -211,7 +211,7 @@ wallpaper_scheme = "m3-content"
 
     [theme.templates]
     builtin_ids = [ "luciole" ]
-    community_ids = [ "papirus-icons" ]
+    community_ids = [ "zed", "papirus-icons" ]
 
 [wallpaper]
 directory = "/home/zeon/Pictures/Wallpaper"
