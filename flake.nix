@@ -30,13 +30,11 @@
     };
 
     umbriel = {
-      url = "git+https://github.com/noctalia-dev/umbriel";
-      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:noctalia-dev/umbriel/cachix";
     };
 
     luciole = {
-      url = "github:noctalia-dev/luciole";
-      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:noctalia-dev/luciole/cachix";
     };
 
     # zen-browser = {
