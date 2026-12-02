@@ -83,6 +83,9 @@
           input.cursor = {
             theme = "Posy_Cursor";
           };
+          input.focus = {
+            follows_mouse = "sloppy";
+          };
 
           # Outputs
           output.DP-1 = {
