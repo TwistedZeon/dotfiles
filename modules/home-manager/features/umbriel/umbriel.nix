@@ -230,14 +230,22 @@
             }
             # Gaming
             {
+              match.content_type = "game";
+              vrr = "always";
+              default_floating = false;
+              confine_pointer = true;
+            }
+            {
               match.xdg_tag = "proton-game";
               vrr = "always";
               default_floating = false;
+              confine_pointer = true;
             }
             {
               match.app_id = "steam_app.*";
               vrr = "always";
               default_floating = false;
+              confine_pointer = true;
             }
             {
               match.app_id = "steam";
