@@ -1,7 +1,10 @@
+
 {
+  coreutils,
   fetchFromGitHub,
+  gawk,
+  gnugrep,
   gobject-introspection,
-  gst_all_1,
   icoextract,
   lib,
   libadwaita,
@@ -11,6 +14,7 @@
   meson,
   ninja,
   nix-update-script,
+  pciutils,
   python3Packages,
   umu-launcher,
   wrapGAppsHook4,
@@ -19,14 +23,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "faugus-launcher";
-  version = "2.5.9";
+  version = "2.6.1";
   pyproject = false;
 
   src = fetchFromGitHub {
     owner = "Faugus";
     repo = "faugus-launcher";
     tag = finalAttrs.version;
-    hash = "sha256-EmwQN196wrI5Hrkz4yOryft1KAml4DKhC4O4wHIl5jY=";
+    hash = "sha256-1a43XJwGZ3BAdtVbtE3abNBMa3wttkBfUiSC1g3H+nk=";
   };
 
   nativeBuildInputs = [
@@ -38,17 +42,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   buildInputs = [
     libadwaita
-    libmanette
     libgudev
-  ]
-  ++ (with gst_all_1; [
-    gst-plugins-base
-    gst-plugins-good
-    gstreamer
-  ]);
+    libmanette
+  ];
 
   dependencies = with python3Packages; [
-    dbus-python
+    pefile
     pillow
     psutil
     pygobject3
@@ -56,31 +55,37 @@ python3Packages.buildPythonApplication (finalAttrs: {
     vdf
   ];
 
+  # Upstream has no automated test suite.
+  doCheck = false;
+  pythonImportsCheck = [ "faugus" ];
+
   postPatch = ''
     substituteInPlace faugus-launcher \
       --replace-fail "/usr/bin/python3" "${python3Packages.python.interpreter}"
 
     substituteInPlace faugus/path_manager.py \
       --replace-fail "PathManager.user_data('faugus-launcher/umu-run')" "'${lib.getExe umu-launcher}'" \
-      --replace-fail "/usr/lib/extensions/vulkan/lsfgvk/lib/liblsfg-vk.so" "${lsfg-vk}/lib/liblsfg-vk.so" \
-      --replace-fail "/usr/lib/liblsfg-vk.so" "${lsfg-vk}/lib/liblsfg-vk.so"
+      --replace-fail "/usr/lib/liblsfg-vk-layer.so" "${lib.getLib lsfg-vk}/lib/liblsfg-vk-layer.so"
   '';
 
   dontWrapGApps = true;
 
-  preFixup = ''
-    makeWrapperArgs+=(
-      "''${gappsWrapperArgs[@]}"
-      --suffix PYTHONPATH : "$out/${python3Packages.python.sitePackages}:$PYTHONPATH"
-      --suffix PATH : "${
-        lib.makeBinPath [
-          icoextract
-          umu-launcher
-          xdg-utils
-        ]
-      }"
+  runtimeInputs = [
+    coreutils
+    gawk
+    gnugrep
+    icoextract
+    pciutils
+    umu-launcher
+    xdg-utils
+  ];
+
+  postFixup = ''
+    gappsWrapperArgs+=(
+      --prefix PYTHONPATH : "$program_PYTHONPATH"
+      --suffix PATH : ${lib.escapeShellArg (lib.makeBinPath finalAttrs.runtimeInputs)}
     )
-    wrapProgram $out/bin/faugus-launcher ''${makeWrapperArgs[@]}
+    wrapGApp $out/bin/faugus-launcher
   '';
 
   passthru.updateScript = nix-update-script { };
