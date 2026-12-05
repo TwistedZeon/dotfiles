@@ -12,6 +12,7 @@
       environment.systemPackages = with pkgs; [
         inputs.niri-float-sticky.packages.${stdenv.hostPlatform.system}.default
         inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
+        inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.jellybox
         nemo-with-extensions
         file-roller
         ffmpegthumbnailer

@@ -29,5 +29,8 @@
 
       packages.proton-ge-bin =
         pkgs.callPackage ../../pkgs/proton-ge-bin.nix { };
+
+      packages.jellybox =
+        pkgs.callPackage ../../pkgs/jellybox.nix { };
     };
 }
