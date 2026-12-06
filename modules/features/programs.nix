@@ -47,6 +47,9 @@
         yt-dlp
         mkvtoolnix
         jan
+        jq
+        ffmpeg
+        kdePackages.kdenlive
 
         # Improved which for nix
         (writeShellApplication {
