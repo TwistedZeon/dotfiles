@@ -15,7 +15,7 @@
         settings = {
           "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
           "sidebar.revamp" = false;
-          "browser.startup.homepage" = "https://homepage.ug-games.dedyn.io/";
+          "browser.startup.homepage" = "http://192.168.0.170:7575/";
           "browser.download.autohideButton" = false;
         };
 
