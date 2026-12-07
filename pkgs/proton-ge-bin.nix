@@ -5,7 +5,7 @@
   writeScript,
   # Can be overridden to alter the display name in steam
   # This could be useful if multiple versions should be installed together
-  steamDisplayName ? "GE-Proton",
+  steamDisplayName ? "GE-Proton Nix",
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "proton-ge-bin";
@@ -42,7 +42,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   preFixup = ''
     substituteInPlace "$steamcompattool/compatibilitytool.vdf" \
-      --replace-fail "${finalAttrs.version}" "${steamDisplayName}"
+      --replace-fail "${finalAttrs.version}-x86_64" "${steamDisplayName}"
   '';
 
   /*
