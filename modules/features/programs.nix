@@ -50,6 +50,7 @@
         jq
         ffmpeg
         kdePackages.kdenlive
+        halloy
 
         # Improved which for nix
         (writeShellApplication {
