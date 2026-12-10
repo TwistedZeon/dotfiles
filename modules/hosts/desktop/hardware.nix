@@ -9,16 +9,16 @@
       pkgs,
       ...
     }:
-    let
-      kernelPkgs = inputs.nixpkgs-kernel.legacyPackages.${pkgs.stdenv.hostPlatform.system};
-    in
+    # let
+    #   kernelPkgs = inputs.nixpkgs-kernel.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+    # in
     {
       imports = [
         (modulesPath + "/installer/scan/not-detected.nix")
       ];
 
       boot = {
-        kernelPackages = kernelPkgs.linuxPackages_7_2;
+        kernelPackages = pkgs.linuxPackages_7_3;
       };
 
       boot.initrd.availableKernelModules = [

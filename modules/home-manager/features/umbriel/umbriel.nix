@@ -1,3 +1,4 @@
+
 {
   ...
 }:
@@ -23,7 +24,7 @@
             xwayland_xsettings = true;
           };
 
-          # Layout & Apperance
+          # Layout & Appearance
           layout = {
             gap = 0;
             scrolling = {
@@ -31,6 +32,7 @@
               center_underfull_strip = false;
             };
           };
+
           appearance = {
             border_width = 1;
             outer_border_width = 0;
@@ -44,6 +46,7 @@
               saturation = 1.5;
             };
           };
+
           colors = {
             background = "#181211FF";
             text_primary = "#FFFFFFFF";
@@ -77,45 +80,51 @@
             layout = "us";
             numlock_toggle = true;
           };
+
           input.mouse = {
             accel_profile = "flat";
           };
+
           input.cursor = {
             theme = "Posy_Cursor";
           };
+
           input.focus = {
             follows_mouse = "sloppy";
           };
 
           # Outputs
           output.DP-1 = {
-               mode = "1920x1080@143.980";
-               position = [ 0 0 ];
-               scale = 1.0;
-               workspaces = "dynamic";
-               vrr = "disabled";
-             };
-          output.HDMI-A-1 = {
-             mode = "1440x900@74.984";
-             position = [ 1920 50 ];
-             scale = 1.0;
-           };
+            mode = "1920x1080@143.980";
+            position = [ 0 0 ];
+            scale = 1.0;
+            workspaces = "dynamic";
+            vrr = "disabled";
+          };
 
+          output.HDMI-A-1 = {
+            mode = "1440x900@74.984";
+            position = [ 1920 50 ];
+            scale = 1.0;
+          };
+
+          # Named Workspaces
           workspace = [
             {
               name = "Chat";
-              output = "DP-1";
+              home_output = "DP-1";
             }
             {
               name = "Gaming";
-              output = "DP-1";
+              home_output = "DP-1";
             }
             {
               name = "Main";
-              output = "DP-1";
+              home_output = "DP-1";
             }
-           ];
+          ];
 
+          # Keybinds
           keybinds = {
             "Mod+Return" = "spawn ghostty";
             "Mod+E" = "spawn luciole";
@@ -153,25 +162,27 @@
             "Mod+Ctrl+Shift+WheelDown" = "column-move-right";
             "Mod+Ctrl+Shift+WheelUp" = "column-move-left";
 
-            "Mod+1" = "workspace-switch 1";
-            "Mod+2" = "workspace-switch 2";
-            "Mod+3" = "workspace-switch 3";
-            "Mod+4" = "workspace-switch 4";
-            "Mod+5" = "workspace-switch 5";
-            "Mod+6" = "workspace-switch 6";
-            "Mod+7" = "workspace-switch 7";
-            "Mod+8" = "workspace-switch 8";
-            "Mod+9" = "workspace-switch 9";
+            # Numbered Workspace Switching (Current Monitor)
+            "Mod+1" = "workspace-switch --index 1";
+            "Mod+2" = "workspace-switch --index 2";
+            "Mod+3" = "workspace-switch --index 3";
+            "Mod+4" = "workspace-switch --index 4";
+            "Mod+5" = "workspace-switch --index 5";
+            "Mod+6" = "workspace-switch --index 6";
+            "Mod+7" = "workspace-switch --index 7";
+            "Mod+8" = "workspace-switch --index 8";
+            "Mod+9" = "workspace-switch --index 9";
 
-            "Mod+CTRL+1" = "window-move-to-workspace 1";
-            "Mod+CTRL+2" = "window-move-to-workspace 2";
-            "Mod+CTRL+3" = "window-move-to-workspace 3";
-            "Mod+CTRL+4" = "window-move-to-workspace 4";
-            "Mod+CTRL+5" = "window-move-to-workspace 5";
-            "Mod+CTRL+6" = "window-move-to-workspace 6";
-            "Mod+CTRL+7" = "window-move-to-workspace 7";
-            "Mod+CTRL+8" = "window-move-to-workspace 8";
-            "Mod+CTRL+9" = "window-move-to-workspace 9";
+            # Move Windows to Numbered Workspaces (Current Monitor)
+            "Mod+CTRL+1" = "window-move-to-workspace --index 1";
+            "Mod+CTRL+2" = "window-move-to-workspace --index 2";
+            "Mod+CTRL+3" = "window-move-to-workspace --index 3";
+            "Mod+CTRL+4" = "window-move-to-workspace --index 4";
+            "Mod+CTRL+5" = "window-move-to-workspace --index 5";
+            "Mod+CTRL+6" = "window-move-to-workspace --index 6";
+            "Mod+CTRL+7" = "window-move-to-workspace --index 7";
+            "Mod+CTRL+8" = "window-move-to-workspace --index 8";
+            "Mod+CTRL+9" = "window-move-to-workspace --index 9";
 
             # Layout Controls
             "Mod+Ctrl+F" = "window-toggle-maximize";
@@ -203,6 +214,7 @@
               match.is_alone = true;
               default_maximize = true;
             }
+
             # Chat
             {
               match.app_id = "thunderbird";
@@ -228,6 +240,7 @@
               default_maximize = false;
               default_workspace = "Chat";
             }
+
             # Gaming
             {
               match.content_type = "game";
@@ -295,6 +308,7 @@
               default_maximize = true;
               default_workspace = "Gaming";
             }
+
             # Main
             {
               match.app_id = "firefox";
@@ -317,6 +331,7 @@
                 anchor = "top_right";
               };
             }
+
             # Other
             {
               match.app_id = "^com.mitchellh.ghostty$";
