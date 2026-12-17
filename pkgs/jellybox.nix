@@ -25,11 +25,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "jellybox";
-  version = "2.14.0";
+  version = "2.14.1";
 
   src = fetchurl {
     url = "https://github.com/avdept/JellyBoxPlayer/releases/download/v${finalAttrs.version}/jellybox-linux-x64.tar.gz";
-    hash = "sha256-xv5rljsbGn7n5QdRhQ6qqzphG7CMRaN4X4Pgpp8h04M=";
+    hash = "sha256-M9hzV3yAEJG2RnBhx3Gt0SPCQ4RO/TcCYCSyodyJvoU=";
   };
 
   sourceRoot = ".";
