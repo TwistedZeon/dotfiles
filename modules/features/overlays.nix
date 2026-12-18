@@ -15,8 +15,6 @@
             NIX_CFLAGS_COMPILE = [ "-fno-fast-math" ];
           });
         })
-        # Nixpkgs overlay providing HandBrake 1.11.2 linked against SVT-AV1 4.3.1.
-        (import ../../overlays/handbrake-svt431.nix)
       ];
     };
 }
