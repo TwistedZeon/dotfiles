@@ -32,5 +32,8 @@
 
       packages.jellybox =
         pkgs.callPackage ../../pkgs/jellybox.nix { };
+
+      packages.freac =
+        pkgs.callPackage ../../pkgs/freac.nix { };
     };
 }

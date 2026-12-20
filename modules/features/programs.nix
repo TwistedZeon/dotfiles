@@ -13,6 +13,7 @@
         inputs.niri-float-sticky.packages.${stdenv.hostPlatform.system}.default
         inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
         inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.jellybox
+        inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.freac
         nemo-with-extensions
         file-roller
         ffmpegthumbnailer
