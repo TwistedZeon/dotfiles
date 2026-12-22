@@ -3,6 +3,7 @@
   coreutils,
   fetchFromGitHub,
   gawk,
+  glib-networking,
   gnugrep,
   gobject-introspection,
   icoextract,
@@ -17,20 +18,21 @@
   pciutils,
   python3Packages,
   umu-launcher,
+  webkitgtk_6_0,
   wrapGAppsHook4,
   xdg-utils,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "faugus-launcher";
-  version = "2.6.4";
+  version = "2.7.0";
   pyproject = false;
 
   src = fetchFromGitHub {
     owner = "Faugus";
     repo = "faugus-launcher";
     tag = finalAttrs.version;
-    hash = "sha256-3f62pHgV1rVjQs5fldXgAFg2I46Y1lMtlACh2v/MXEU=";
+    hash = "sha256-M0fmHeVCeQsIHjaaeH2PXPV7r2PR0cSljUxrxoH2/CQ=";
   };
 
   nativeBuildInputs = [
@@ -44,6 +46,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
     libadwaita
     libgudev
     libmanette
+    webkitgtk_6_0
+    glib-networking
   ];
 
   dependencies = with python3Packages; [
@@ -51,6 +55,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     pillow
     psutil
     pygobject3
+    qrcode
     requests
     vdf
   ];
@@ -82,6 +87,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   postFixup = ''
     gappsWrapperArgs+=(
+      --prefix GIO_EXTRA_MODULES : "${glib-networking}/lib/gio/modules"
       --prefix PYTHONPATH : "$program_PYTHONPATH"
       --suffix PATH : ${lib.escapeShellArg (lib.makeBinPath finalAttrs.runtimeInputs)}
     )
