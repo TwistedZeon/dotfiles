@@ -97,6 +97,11 @@
             libGL
             fontconfig
             gtk3
+            nspr
+            nss
+            at-spi2-core
+            libxcomposite
+            stdenv.cc.cc.lib
           ]);
       };
 
