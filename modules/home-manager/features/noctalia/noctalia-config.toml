@@ -2,7 +2,7 @@
 order = [ "default", "Bottom" ]
 
     [bar.Bottom]
-    background_opacity = 0.84999998100101948
+    background_opacity = 0.8499999810010195
     capsule_radius = 3
     center = []
     concave_edge_corners = false
@@ -18,10 +18,10 @@ order = [ "default", "Bottom" ]
         enabled = false
 
     [bar.default]
-    background_opacity = 0.84999998100101948
+    background_opacity = 0.8499999810010195
     capsule_radius = 3
     center = [ "Media", "recorder" ]
-    end = [ "tray", "notifications", "clipboard", "volume", "brightness", "battery", "clock" ]
+    end = [ "group:g2" ]
     margin_edge = 0
     margin_ends = 0
     radius = 0
@@ -32,6 +32,9 @@ order = [ "default", "Bottom" ]
         enabled = false
 
         [[bar.default.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
         enabled = true
         fill = "surface_container"
         id = "g1"
@@ -39,11 +42,24 @@ order = [ "default", "Bottom" ]
         opacity = 1.0
         padding = 6.0
 
+        [[bar.default.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border = "outline_variant"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g2"
+        members = [ "tray", "notifications", "clipboard", "volume", "brightness", "battery", "clock" ]
+        opacity = 1.0
+        padding = 6.0
+        radius = 3.0
+
 [brightness]
 enable_ddcutil = true
 
 [[control_center.shortcuts]]
-type = "wifi"
+type = "dark_mode"
 
 [[control_center.shortcuts]]
 type = "bluetooth"
@@ -148,7 +164,7 @@ enabled = [ "noctalia/screen_recorder" ]
 
 [shell]
 avatar_path = "/home/zeon/Pictures/Wallpaper/photoahkana.png"
-corner_radius_scale = 0.2500000037252903
+corner_radius_scale = 0.5000000074505806
 font_family = "Roboto"
 password_style = "random"
 polkit_agent = true
@@ -163,7 +179,7 @@ time_format = "%-I:%M %p"
     [shell.panel]
     control_center_placement = "floating"
     open_near_click_control_center = true
-    shadow = false
+    shadow = true
     transparency_mode = "soft"
 
     [shell.screenshot]
@@ -199,38 +215,41 @@ time_format = "%-I:%M %p"
     variant = "destructive"
 
     [shell.window_switcher]
+    colorize_icons = false
     mru = true
     style = "compact"
 
 [theme]
 community_palette = "Oxocarbon"
 custom_palette = "MyPalette"
-mode = "dark"
+mode = "light"
 source = "custom"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
-    builtin_ids = [ "luciole" ]
+    builtin_ids = [ "gtk3", "gtk4", "ghostty", "luciole", "qt", "umbriel" ]
     community_ids = [ "feishin", "halloy", "zed", "thunderbird", "papirus-icons" ]
 
 [wallpaper]
 directory = "/home/zeon/Pictures/Wallpaper"
 
     [wallpaper.default]
-    path = "/home/zeon/Pictures/Wallpaper/ahkanasantawp.png"
+    path = "/home/zeon/Pictures/Wallpaper/autumfixed.png"
 
     [wallpaper.last]
-    path = "/home/zeon/Pictures/Wallpaper/ahkanasantawp.png"
+    path = "/home/zeon/Pictures/Wallpaper/autumfixed.png"
 
     [wallpaper.monitors.DP-1]
-    path = "/home/zeon/Pictures/Wallpaper/ahkanasantawp.png"
+    path = "/home/zeon/Pictures/Wallpaper/autumfixed.png"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/zeon/Pictures/Wallpaper/ahkanasantawp.png"
+    path = "/home/zeon/Pictures/Wallpaper/autumfixed.png"
 
 [widget.Media]
 capsule = true
-capsule_fill = "on_secondary"
+capsule_border = "outline_variant"
+capsule_fill = "surface_container"
+capsule_foreground = "on_surface"
 capsule_padding = 12
 glyph = "music"
 type = "custom_button"
@@ -261,7 +280,9 @@ title_scroll = "on_hover"
 
 [widget.recorder]
 capsule = true
-capsule_fill = "on_secondary"
+capsule_border = "outline_variant"
+capsule_fill = "surface_container"
+capsule_foreground = "on_surface"
 capsule_padding = 12
 type = "noctalia/screen_recorder:recorder"
 
@@ -274,9 +295,16 @@ show_all_outputs = true
 show_window_title = true
 workspace_group_capsule = false
 
+[widget.tray]
+color = "on_surface"
+icon_color = "on_surface"
+icon_override_blacklist = [ "Vesktop" ]
+icon_type = "desktop"
+
 [widget.workspaces]
 capsule = true
+empty_color = "on_surface_variant"
 label_source = "name"
 max_label_chars = 10
-occupied_color = "on_primary"
+occupied_color = "on_surface"
 style = "minimal"

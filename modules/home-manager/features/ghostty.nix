@@ -17,9 +17,10 @@
         enableFishIntegration = true;
 
         settings = {
-          theme = "Adwaita Dark";
+          theme = "noctalia";
           font-family = "JetBrainsMono Nerd Font";
           background-opacity = "0.80";
+          background-blur = true;
           gtk-titlebar = false;
           window-decoration = "none";
           window-padding-x = 5;
