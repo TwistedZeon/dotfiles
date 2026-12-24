@@ -24,6 +24,9 @@
             # Git change indicators in the editor.
             "version_control.modified" = "#713B36";
 
+            # Untracked and newly created files.
+            created = "#76508A";
+
             syntax = {
               # Muted plum: booleans, numbers and constants.
               boolean = {
