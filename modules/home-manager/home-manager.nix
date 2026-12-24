@@ -41,6 +41,8 @@
             self.homeModules.umbriel
             inputs.luciole.homeModules.default
             self.homeModules.luciole
+            inputs.zen-browser.homeModules.beta
+            self.homeModules.zen-browser
           ];
 
           home.stateVersion = "25.11";
