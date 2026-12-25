@@ -41,17 +41,21 @@
   uriparser,
   zlib,
 
-  # Runtime codec libraries loaded by BoCA components.
+  # Runtime codec and DSP libraries loaded by BoCA components.
   faac,
   faad2,
+  fdk_aac,
   ffmpeg,
   flac,
   mp4v2,
   libogg,
   libopus,
+  libsamplerate,
   libsndfile,
   libvorbis,
   mpg123,
+  rnnoise,
+  rubberband,
   speex,
   wavpack,
 }:
@@ -151,8 +155,9 @@ let
     };
   };
 
-  # Build BoCA from the matching submodule revision. This fixes the API
-  # mismatch seen when fre:ac master was compiled against nixpkgs BoCA 1.0.7.
+  # Build BoCA from the matching submodule revision.
+  # This fixes the API mismatch seen when fre:ac master was compiled against
+  # nixpkgs BoCA 1.0.7.
   bocaLatest = stdenv.mkDerivation {
     pname = "BoCA";
     version = "1.0.7-unstable-20261218";
@@ -183,17 +188,22 @@ let
     };
   };
 
+  # Runtime codec and DSP libraries loaded dynamically by BoCA components.
   codecLibraries = [
     lame41
     faac
     faad2
+    fdk_aac
     flac
     mp4v2
     libogg
     libopus
+    libsamplerate
     libsndfile
     libvorbis
     mpg123
+    rnnoise
+    rubberband
     speex
     wavpack
     ffmpeg
@@ -252,7 +262,7 @@ stdenv.mkDerivation {
   };
 
   meta = {
-    description = "Audio converter and CD ripper with support for popular formats and encoders";
+    description = "Audio converter and CD ripper with support for popular audio formats and encoders";
     homepage = "https://www.freac.org/";
     changelog = "https://github.com/enzo1982/freac/blob/master/Readme";
     license = lib.licenses.gpl2Plus;
