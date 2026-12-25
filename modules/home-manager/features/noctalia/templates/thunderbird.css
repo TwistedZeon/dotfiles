@@ -1,0 +1,191 @@
+/*
+ * Noctalia palette for Thunderbird.
+ *
+ * Both palette variants are rendered into one stylesheet.
+ * Thunderbird selects the matching colours automatically through
+ * prefers-color-scheme, without needing Noctalia to rewrite the CSS
+ * whenever the desktop switches between light and dark.
+ */
+
+/* --- Dark palette ---------------------------------------------------- */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --nt-surface: {{ colors.surface.dark.hex }};
+    --nt-surface-container-low: {{ colors.surface_container_low.dark.hex }};
+    --nt-surface-container: {{ colors.surface_container.dark.hex }};
+    --nt-surface-container-high: {{ colors.surface_container_high.dark.hex }};
+    --nt-surface-container-highest: {{ colors.surface_container_highest.dark.hex }};
+    --nt-on-surface: {{ colors.on_surface.dark.hex }};
+    --nt-on-surface-variant: {{ colors.on_surface_variant.dark.hex }};
+    --nt-outline: {{ colors.outline.dark.hex }};
+    --nt-outline-variant: {{ colors.outline_variant.dark.hex }};
+    --nt-primary: {{ colors.primary.dark.hex }};
+    --nt-primary-container: {{ colors.primary_container.dark.hex }};
+    --nt-on-primary-container: {{ colors.on_primary_container.dark.hex }};
+    --nt-secondary-container: {{ colors.secondary_container.dark.hex }};
+    --nt-on-secondary-container: {{ colors.on_secondary_container.dark.hex }};
+    --nt-surface-dim: {{ colors.surface_dim.dark.hex }};
+  }
+}
+
+/* --- Light palette --------------------------------------------------- */
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --nt-surface: {{ colors.surface.light.hex }};
+    --nt-surface-container-low: {{ colors.surface_container_low.light.hex }};
+    --nt-surface-container: {{ colors.surface_container.light.hex }};
+    --nt-surface-container-high: {{ colors.surface_container_high.light.hex }};
+    --nt-surface-container-highest: {{ colors.surface_container_highest.light.hex }};
+    --nt-on-surface: {{ colors.on_surface.light.hex }};
+    --nt-on-surface-variant: {{ colors.on_surface_variant.light.hex }};
+    --nt-outline: {{ colors.outline.light.hex }};
+    --nt-outline-variant: {{ colors.outline_variant.light.hex }};
+    --nt-primary: {{ colors.primary.light.hex }};
+    --nt-primary-container: {{ colors.primary_container.light.hex }};
+    --nt-on-primary-container: {{ colors.on_primary_container.light.hex }};
+    --nt-secondary-container: {{ colors.secondary_container.light.hex }};
+    --nt-on-secondary-container: {{ colors.on_secondary_container.light.hex }};
+    --nt-surface-dim: {{ colors.surface_dim.light.hex }};
+  }
+}
+
+/* --- Material 3 palette mapping ------------------------------------- */
+
+:root {
+  --layout-background-0: var(--nt-surface) !important;
+  --layout-background-1: var(--nt-surface-container-low) !important;
+  --layout-background-2: var(--nt-surface-container) !important;
+  --layout-background-3: var(--nt-surface-container-high) !important;
+  --layout-background-4: var(--nt-surface-container-highest) !important;
+
+  --layout-color-0: var(--nt-on-surface) !important;
+  --layout-color-1: var(--nt-on-surface) !important;
+  --layout-color-2: var(--nt-on-surface-variant) !important;
+  --layout-color-3: var(--nt-outline) !important;
+
+  --layout-border-0: transparent !important;
+  --layout-border-1: transparent !important;
+  --layout-border-2: var(--nt-outline-variant) !important;
+
+  --chrome-content-separator-color: transparent !important;
+  --tabs-tabbar-border-size: 0 !important;
+  --toolbarseparator-color: transparent !important;
+
+  --color-accent-primary: var(--nt-primary) !important;
+  --toolbarbutton-icon-fill-attention: var(--nt-primary) !important;
+
+  --selected-item-color: var(--nt-primary-container) !important;
+  --selected-item-text-color: var(--nt-on-primary-container) !important;
+  --sidebar-highlight-background-color: var(--nt-primary-container) !important;
+  --sidebar-highlight-text-color: var(--nt-on-primary-container) !important;
+
+  --tree-card-background: var(--nt-surface-container-low) !important;
+  --tree-card-border: var(--nt-outline-variant) !important;
+}
+
+/* --- Material 3 shape ----------------------------------------------- */
+
+:root {
+  --button-border-radius: 20px !important;
+  --border-radius-medium: 12px !important;
+  --border-radius-large: 16px !important;
+  --input-search-border-radius: 9999px !important;
+  --listbox-border-radius: 12px !important;
+  --panel-border-radius: 12px !important;
+
+  --button-background-color: var(--nt-secondary-container) !important;
+  --button-text-color: var(--nt-on-secondary-container) !important;
+  --button-border-color: transparent !important;
+
+  --focus-outline-color: var(--nt-primary) !important;
+
+  --search-bar-background: var(--nt-surface-container-high) !important;
+  --search-bar-focus-background: var(--nt-surface-container-highest) !important;
+  --search-bar-border-color: transparent !important;
+  --spaces-bg-color: var(--nt-surface) !important;
+}
+
+.spaces-toolbar-button {
+  border-radius: 9999px !important;
+}
+
+/* --- Firefox Nova inspired chrome ---------------------------------- */
+
+#tabs-toolbar {
+  --tabs-toolbar-background-color: transparent !important;
+  --tabs-toolbar-box-shadow: none !important;
+  padding-inline: 6px !important;
+}
+
+.tabmail-tab {
+  border-radius: 8px !important;
+  margin-inline-end: 4px !important;
+  margin-block: 4px !important;
+}
+
+.tabmail-tab .tab-background {
+  border-radius: 8px !important;
+}
+
+.tabmail-tab .tab-background[selected] {
+  background-color: var(--nt-surface-container-highest) !important;
+  background-image: linear-gradient(
+    135deg,
+    color-mix(
+      in srgb,
+      var(--nt-primary-container) 40%,
+      var(--nt-surface-container-highest)
+    ),
+    var(--nt-surface-container-high)
+  ) !important;
+  box-shadow: 0 1px 4px -2px rgba(0, 0, 0, 0.45) !important;
+}
+
+.tabmail-tab:hover .tab-background:not([selected]) {
+  background-color: var(--nt-surface-container-high) !important;
+}
+
+.tab-line {
+  display: none !important;
+}
+
+/* --- Framed content ------------------------------------------------- */
+
+body#paneLayout {
+  gap: 8px !important;
+  padding: 8px !important;
+  background-color: var(--nt-surface-dim) !important;
+}
+
+#paneLayout #folderPane {
+  background-color: var(--nt-surface-container-low) !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  box-shadow: 0 0 0 1px var(--nt-outline-variant) !important;
+}
+
+#paneLayout :is(#threadPane, #messagePane) {
+  background-color: var(--nt-surface-container) !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  box-shadow: 0 0 0 1px var(--nt-outline-variant) !important;
+}
+
+/* --- Slim chrome ---------------------------------------------------- */
+
+#toolbar-menubar {
+  display: none !important;
+}
+
+:root {
+  --tab-min-height: 28px !important;
+  --unified-toolbar-minimal-height: 26px !important;
+  --list-item-min-height: 22px !important;
+  --tree-row-padding: 2px !important;
+}
+
+#unifiedToolbar {
+  padding-block: 2px !important;
+}

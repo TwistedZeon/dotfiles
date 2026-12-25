@@ -1,0 +1,5 @@
+[theme.templates.user.thunderbird]
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/thunderbird.css"
+output_path = "$XDG_CACHE_HOME/noctalia/thunderbird/noctalia.css"
+post_hook = "bash '{{ config_dir }}/templates/thunderbird-apply.sh'"
+hook_async = false

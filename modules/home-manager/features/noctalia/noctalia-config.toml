@@ -222,17 +222,17 @@ time_format = "%-I:%M %p"
 [theme]
 community_palette = "Oxocarbon"
 custom_palette = "MyPalette"
-mode = "light"
+mode = "auto"
 source = "custom"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
     builtin_ids = [ "gtk3", "gtk4", "ghostty", "luciole", "qt", "umbriel" ]
-    community_ids = [ "halloy", "zed", "thunderbird", "papirus-icons" ]
+    community_ids = [ "feishin", "zen-browser", "halloy", "zed", "papirus-icons" ]
 
-    [theme.templates.user.feishinLocal]
-    input_path = "$XDG_CONFIG_HOME/noctalia/templates/feishin.css"
-    output_path = "$XDG_CONFIG_HOME/feishin/custom.css"
+        [theme.templates.user.feishinLocal]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/feishin.css"
+        output_path = "$XDG_CONFIG_HOME/feishin/custom.css"
 
 [wallpaper]
 directory = "/home/zeon/Pictures/Wallpaper"
