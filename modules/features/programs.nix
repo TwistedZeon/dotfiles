@@ -33,7 +33,7 @@
         libreoffice
         pwvucontrol
         feishin
-        handbrake
+        #handbrake
         picard
         rsgain
         virt-viewer
