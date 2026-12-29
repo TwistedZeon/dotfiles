@@ -34,6 +34,7 @@
         self.nixosModules.noctalia-greeter
         self.nixosModules.communication
         self.nixosModules.programs
+        self.nixosModules.nixpkgs-patcher
       ];
 
       # Disable channels completely.
@@ -242,13 +243,6 @@
 
       # List packages installed in system profile. To search, run:
       # $ nix search wget
-
-      nixpkgs-patcher = {
-        enable = true;
-
-        settings.patches = [
-        ];
-      };
 
       # Some programs need SUID wrappers, can be configured further or are
       # started in user sessions.
